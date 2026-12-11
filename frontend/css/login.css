@@ -1,0 +1,327 @@
+body {
+  font-family: var(--fonte-base);
+  background: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+/* ── LADO ESQUERDO — Formulário ─────── */
+.login-esquerda {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 72px;
+  max-width: 560px;
+}
+
+.login-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 48px;
+}
+
+.login-marca-icone {
+  width: 38px;
+  height: 38px;
+  background: var(--cor-primaria);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+}
+
+.login-marca span {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.login-titulo {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--cor-texto);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.login-subtitulo {
+  font-size: 14px;
+  color: var(--cor-texto-claro);
+  margin-bottom: 40px;
+  line-height: 1.5;
+}
+
+/* Campos */
+.campo-grupo {
+  margin-bottom: 20px;
+}
+
+.campo-grupo label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cor-texto);
+  margin-bottom: 8px;
+}
+
+.campo-wrapper {
+  position: relative;
+}
+
+.campo-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid #e8ecf4;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: var(--fonte-base);
+  color: var(--cor-texto);
+  background: #f7f8fa;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.campo-input::placeholder {
+  color: #b0b7c3;
+}
+
+.campo-input:focus {
+  border-color: var(--cor-primaria);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+}
+
+.campo-input.erro {
+  border-color: var(--cor-perigo);
+  background: white;
+}
+
+.campo-icone-direita {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #b0b7c3;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 15px;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.campo-icone-direita:hover {
+  color: var(--cor-primaria);
+}
+
+.mensagem-erro-campo {
+  font-size: 12px;
+  color: var(--cor-perigo);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Alerta bloqueio */
+.alerta {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.alerta-erro {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: var(--cor-perigo);
+}
+
+/* Botão */
+.btn-entrar {
+  width: 100%;
+  padding: 14px;
+  background: var(--cor-texto);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--fonte-base);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-entrar:hover:not(:disabled) {
+  background: #334155;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(30, 41, 59, 0.25);
+}
+
+.btn-entrar:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.login-rodape {
+  margin-top: 32px;
+  font-size: 12px;
+  color: #b0b7c3;
+  text-align: center;
+}
+
+/* ── LADO DIREITO — Imagem ──────────── */
+.login-direita {
+  flex: 1;
+  background: #f0fdf4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-direita::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  background: rgba(37, 99, 235, 0.06);
+  border-radius: 50%;
+}
+
+.login-direita::after {
+  content: "";
+  position: absolute;
+  bottom: -60px;
+  left: -60px;
+  width: 240px;
+  height: 240px;
+  background: rgba(22, 163, 74, 0.06);
+  border-radius: 50%;
+}
+
+.login-imagem-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.login-imagem-wrapper img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  border-radius: var(--raio-xl);
+}
+
+/* Imagem placeholder enquanto não tiver ficheiro */
+.login-imagem-placeholder {
+  width: 100%;
+  max-width: 340px;
+  height: 340px;
+  background: rgba(37, 99, 235, 0.06);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--cor-primaria);
+  margin: 0 auto 32px;
+}
+
+.login-imagem-placeholder i {
+  font-size: 72px;
+  opacity: 0.4;
+}
+
+.login-direita-texto {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: 32px;
+}
+
+.login-direita-texto h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cor-texto);
+  margin-bottom: 8px;
+}
+
+.login-direita-texto p {
+  font-size: 14px;
+  color: var(--cor-texto-claro);
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+/* Indicadores estilo carrossel */
+.indicadores {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.indicador {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: all 0.3s;
+}
+
+.indicador.ativo {
+  width: 24px;
+  border-radius: 4px;
+  background: var(--cor-primaria);
+}
+
+/* ── Responsivo ─────────────────────── */
+@media (max-width: 768px) {
+  body {
+    overflow: auto;
+  }
+
+  .login-direita {
+    display: none;
+  }
+
+  .login-esquerda {
+    max-width: 100%;
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-esquerda {
+    padding: 32px 24px;
+  }
+  .login-titulo {
+    font-size: 26px;
+  }
+}

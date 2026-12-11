@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utilizadores — Sistema de Bilhetes</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/modal.css">
+    <link rel="stylesheet" href="../css/notifications.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+       <div class="sidebar-logo">
+            <div>
+                <span>
+                    TICKET GEST
+                    <small>Gestão de Viagens</small>
+                </span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <p class="nav-section-title">Principal</p>
+                <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-gauge-high"></i>Dashboard</a>
+            </div>
+            <div class="nav-section">
+                <p class="nav-section-title">Cadastros</p>
+                <a href="clientes.html" class="nav-item"><i class="fa-solid fa-users"></i>Clientes</a>
+                <a href="veiculos.html" class="nav-item"><i class="fa-solid fa-bus-simple"></i>Veículos</a>
+                <a href="rotas.html" class="nav-item"><i class="fa-solid fa-route"></i>Rotas</a>
+                <a href="viagens.html" class="nav-item"><i class="fa-solid fa-calendar-days"></i>Viagens</a>
+            </div>
+            <div class="nav-section">
+                <p class="nav-section-title">Operações</p>
+                <a href="reservas.html" class="nav-item"><i class="fa-solid fa-ticket"></i>Reservas</a>
+                <a href="carrinho.html" class="nav-item"><i class="fa-solid fa-cart-shopping"></i>Carrinho<span class="nav-badge" id="badgeCarrinho">0</span></a>
+                <a href="faturas.html" class="nav-item"><i class="fa-solid fa-file-invoice"></i>Faturas</a>
+            </div>
+            <div class="nav-section">
+                <p class="nav-section-title">Relatórios</p>
+                <a href="relatorios.html" class="nav-item"><i class="fa-solid fa-chart-bar"></i>Relatórios</a>
+            </div>
+            <div class="nav-section">
+                <p class="nav-section-title">Administração</p>
+                <a href="usuarios.html" class="nav-item ativo"><i class="fa-solid fa-user-shield"></i>Utilizadores</a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-usuario" id="btnLogout">
+                <div class="avatar" id="avatarUsuario">A</div>
+                <div class="usuario-info">
+                    <span id="nomeUsuario">--</span>
+                    <small id="perfilUsuario">--</small>
+                </div>
+                <i class="fa-solid fa-right-from-bracket"
+                   style="color:var(--cor-texto-sidebar);margin-left:auto;font-size:13px"></i>
+            </div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+        <header class="header">
+            <div class="header-esquerda">
+                <button class="btn-menu-toggle" id="btnMenuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <div class="header-titulo">Utilizadores</div>
+                    <div class="header-subtitulo">Gestão de acesso ao sistema</div>
+                </div>
+            </div>
+            <div class="header-direita">
+                <button class="btn btn-primario" id="btnNovoUsuario">
+                    <i class="fa-solid fa-user-plus"></i> Novo Utilizador
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+
+            <!-- Cards resumo -->
+            <div class="stats-grid"
+                 style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+                        margin-bottom:var(--espaco-md)">
+                <div class="stat-card">
+                    <div class="stat-icone azul"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info"><p>Total</p>
+                        <div class="stat-valor" id="statTotal">--</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icone roxo"><i class="fa-solid fa-user-shield"></i></div>
+                    <div class="stat-info"><p>Admins</p>
+                        <div class="stat-valor" id="statAdmins">--</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icone verde"><i class="fa-solid fa-user-tie"></i></div>
+                    <div class="stat-info"><p>Operadores</p>
+                        <div class="stat-valor" id="statOperadores">--</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icone laranja"><i class="fa-solid fa-user-check"></i></div>
+                    <div class="stat-info"><p>Activos</p>
+                        <div class="stat-valor" id="statAtivos">--</div></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="barra-acoes">
+                        <div class="campo-pesquisa">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="campoBusca"
+                                   placeholder="Pesquisar por nome ou email...">
+                        </div>
+                        <select id="filtroPerfil" class="form-controle" style="width:auto">
+                            <option value="">Todos os perfis</option>
+                            <option value="admin">Admin</option>
+                            <option value="operador">Operador</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tabela-container">
+                    <table class="tabela">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Utilizador</th>
+                                <th>Email</th>
+                                <th>Perfil</th>
+                                <th>Estado</th>
+                                <th>Tentativas</th>
+                                <th>Criado em</th>
+                                <th>Acções</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaUsuarios">
+                            <tr><td colspan="8">
+                                <div class="loading"><div class="spinner"></div></div>
+                            </td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="paginacao" id="paginacao">
+                    <span id="infoPaginacao">--</span>
+                    <div class="paginacao-botoes" id="botoesPaginacao"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Modal Utilizador -->
+<div class="modal-overlay" id="modalUsuario">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-titulo">
+                <i class="fa-solid fa-user-plus" id="modalIcone"></i>
+                <span id="modalTitulo">Novo Utilizador</span>
+            </h3>
+            <button class="modal-fechar" id="btnFecharModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="formUsuario" novalidate>
+                <input type="hidden" id="usuarioId">
+
+                <div class="form-grid">
+                    <div class="form-grupo coluna-cheia">
+                        <label for="nome">
+                            Nome completo <span class="obrigatorio">*</span>
+                        </label>
+                        <input type="text" id="nome" class="form-controle"
+                               placeholder="Nome do utilizador">
+                        <span class="mensagem-erro" id="erroNome"></span>
+                    </div>
+
+                    <div class="form-grupo coluna-cheia">
+                        <label for="email">
+                            E-mail <span class="obrigatorio">*</span>
+                        </label>
+                        <input type="email" id="email" class="form-controle"
+                               placeholder="email@sistema.com">
+                        <span class="mensagem-erro" id="erroEmail"></span>
+                    </div>
+
+                    <div class="form-grupo" id="grupSenha">
+                        <label for="senha">
+                            Senha <span class="obrigatorio" id="senhaObrig">*</span>
+                        </label>
+                        <div style="position:relative">
+                            <input type="password" id="senha" class="form-controle"
+                                   placeholder="Mínimo 6 caracteres"
+                                   style="padding-right:44px">
+                            <button type="button" id="toggleSenha"
+                                    style="position:absolute;right:12px;top:50%;
+                                           transform:translateY(-50%);background:none;
+                                           border:none;color:var(--cor-texto-claro);
+                                           cursor:pointer;font-size:14px">
+                                <i class="fa-solid fa-eye" id="iconeSenha"></i>
+                            </button>
+                        </div>
+                        <span class="mensagem-erro" id="erroSenha"></span>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="perfil">
+                            Perfil <span class="obrigatorio">*</span>
+                        </label>
+                        <select id="perfil" class="form-controle">
+                            <option value="">Selecione...</option>
+                            <option value="admin">Administrador</option>
+                            <option value="operador">Operador</option>
+                        </select>
+                        <span class="mensagem-erro" id="erroPerfil"></span>
+                    </div>
+
+                    <!-- Apenas na edição -->
+                    <div class="form-grupo" id="grupoAtivo" style="display:none">
+                        <label for="ativo">Estado</label>
+                        <select id="ativo" class="form-controle">
+                            <option value="true">Activo</option>
+                            <option value="false">Inactivo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-acoes">
+                    <button type="button" class="btn btn-secundario"
+                            id="btnCancelarModal">
+                        <i class="fa-solid fa-xmark"></i> Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primario" id="btnSalvar">
+                        <i class="fa-solid fa-floppy-disk"></i> Salvar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Confirmar Exclusão -->
+<div class="modal-overlay" id="modalConfirmar">
+    <div class="modal modal-sm">
+        <div class="modal-header">
+            <h3 class="modal-titulo">
+                <i class="fa-solid fa-triangle-exclamation"
+                   style="color:var(--cor-perigo)"></i>
+                Confirmar Exclusão
+            </h3>
+            <button class="modal-fechar" id="btnFecharConfirmar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p style="color:var(--cor-texto-claro);line-height:1.6">
+                Tem a certeza que deseja excluir o utilizador
+                <strong id="nomeUsuarioExcluir"></strong>?
+                Esta acção não pode ser desfeita.
+            </p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secundario" id="btnCancelarExclusao">Cancelar</button>
+            <button class="btn btn-perigo" id="btnConfirmarExclusao">
+                <i class="fa-solid fa-trash"></i> Excluir
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Alterar Senha -->
+<div class="modal-overlay" id="modalSenha">
+    <div class="modal modal-sm">
+        <div class="modal-header">
+            <h3 class="modal-titulo">
+                <i class="fa-solid fa-key"></i>
+                Redefinir Senha
+            </h3>
+            <button class="modal-fechar" id="btnFecharSenha">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="formSenha" novalidate>
+                <input type="hidden" id="senhaUsuarioId">
+                <div class="form-grupo">
+                    <label for="novaSenha">
+                        Nova Senha <span class="obrigatorio">*</span>
+                    </label>
+                    <input type="password" id="novaSenha" class="form-controle"
+                           placeholder="Mínimo 6 caracteres">
+                    <span class="mensagem-erro" id="erroNovaSenha"></span>
+                </div>
+                <div class="form-grupo">
+                    <label for="confirmarSenha">
+                        Confirmar Senha <span class="obrigatorio">*</span>
+                    </label>
+                    <input type="password" id="confirmarSenha" class="form-controle"
+                           placeholder="Repita a nova senha">
+                    <span class="mensagem-erro" id="erroConfirmarSenha"></span>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secundario" id="btnCancelarSenha">Cancelar</button>
+            <button class="btn btn-primario" id="btnSalvarSenha">
+                <i class="fa-solid fa-key"></i> Redefinir
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/utils/notifications.js"></script>
+<script src="../js/utils/auth.js"></script>
+<script src="../js/api/api.js"></script>
+<script src="../js/pages/usuarios.js"></script>
+</body>
+</html>

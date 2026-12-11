@@ -1,0 +1,71 @@
+        .layout-carrinho {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: var(--espaco-lg);
+            align-items: start;
+        }
+
+        .item-carrinho {
+            display: flex;
+            align-items: center;
+            gap: var(--espaco-md);
+            padding: var(--espaco-md);
+            border-bottom: 1px solid var(--cor-borda);
+            transition: var(--transicao);
+        }
+
+        .item-carrinho:last-child { border-bottom: none; }
+        .item-carrinho:hover { background: #F8FAFC; }
+
+        .item-icone {
+            width: 44px;
+            height: 44px;
+            background: #DBEAFE;
+            border-radius: var(--raio-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cor-primaria);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .item-info { flex: 1; }
+        .item-info strong { display: block; font-size: var(--tamanho-md); }
+        .item-info small  { color: var(--cor-texto-claro); font-size: var(--tamanho-sm); }
+
+        .item-preco {
+            font-weight: 700;
+            font-size: var(--tamanho-md);
+            color: var(--cor-primaria);
+        }
+
+        .painel-checkout {
+            background: white;
+            border: 1px solid var(--cor-borda);
+            border-radius: var(--raio-lg);
+            padding: var(--espaco-lg);
+            position: sticky;
+            top: 80px;
+        }
+
+        .checkout-linha {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: var(--tamanho-sm);
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        .checkout-linha:last-child { border-bottom: none; }
+
+        .checkout-total {
+            font-size: var(--tamanho-lg);
+            font-weight: 700;
+            color: var(--cor-primaria);
+            padding-top: var(--espaco-sm);
+        }
+
+        @media (max-width: 900px) {
+            .layout-carrinho { grid-template-columns: 1fr; }
+        }

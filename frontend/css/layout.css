@@ -1,0 +1,235 @@
+/* ==============================================
+   LAYOUT — estrutura principal da aplicação
+   ============================================== */
+
+/* Container principal */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ── SIDEBAR ─────────────────────────────────── */
+.sidebar {
+    width: var(--largura-sidebar);
+    background-color: var(--cor-sidebar);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 100;
+    transition: var(--transicao-lenta);
+    overflow: hidden;
+}
+
+.sidebar-logo {
+    padding: var(--espaco-lg) var(--espaco-md);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-sm);
+}
+
+.sidebar-logo i {
+    font-size: 24px;
+    color: var(--cor-primaria);
+}
+
+.sidebar-logo span {
+    font-size: var(--tamanho-md);
+    font-weight: 700;
+    color: var(--cor-texto-branco);
+    line-height: 1.2;
+}
+
+.sidebar-logo small {
+    display: block;
+    font-size: var(--tamanho-xs);
+    color: var(--cor-texto-sidebar);
+    font-weight: 400;
+}
+
+/* Menu de navegação */
+.sidebar-nav {
+    flex: 1;
+    padding: var(--espaco-md) 0;
+    overflow-y: auto;     
+    overflow-x: hidden;
+    scrollbar-width: none;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-section {
+    margin-bottom: var(--espaco-md);
+}
+
+.nav-section-title {
+    font-size: var(--tamanho-xs);
+    font-weight: 600;
+    color: var(--cor-texto-sidebar);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: var(--espaco-sm) var(--espaco-md);
+    opacity: 0.6;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-sm);
+    padding: 10px var(--espaco-md);
+    color: var(--cor-texto-sidebar);
+    font-size: var(--tamanho-base);
+    font-weight: 400;
+    transition: var(--transicao);
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+}
+
+.nav-item i {
+    width: 18px;
+    font-size: 15px;
+    text-align: center;
+    opacity: 0.8;
+}
+
+.nav-item:hover {
+    background-color: var(--cor-sidebar-hover);
+    color: var(--cor-texto-branco);
+    border-left-color: var(--cor-primaria);
+}
+
+.nav-item.ativo {
+    background-color: rgba(37,99,235,0.15);
+    color: var(--cor-texto-branco);
+    border-left-color: var(--cor-primaria);
+    font-weight: 500;
+}
+
+.nav-item.ativo i {
+    color: var(--cor-primaria);
+    opacity: 1;
+}
+
+/* Rodapé da sidebar */
+.sidebar-footer {
+    padding: var(--espaco-md);
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-usuario {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-sm);
+    padding: var(--espaco-sm);
+    border-radius: var(--raio-md);
+    transition: var(--transicao);
+    cursor: pointer;
+}
+
+.sidebar-usuario:hover {
+    background-color: var(--cor-sidebar-hover);
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--raio-full);
+    background-color: var(--cor-primaria);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--tamanho-sm);
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+}
+
+.usuario-info span {
+    display: block;
+    font-size: var(--tamanho-sm);
+    font-weight: 600;
+    color: var(--cor-texto-branco);
+}
+
+.usuario-info small {
+    font-size: var(--tamanho-xs);
+    color: var(--cor-texto-sidebar);
+    text-transform: capitalize;
+}
+
+/* ── CONTEÚDO PRINCIPAL ───────────────────────── */
+.main-wrapper {
+    margin-left: var(--largura-sidebar);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    height: var(--altura-header);
+    background-color: var(--cor-header);
+    border-bottom: 1px solid var(--cor-borda);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--espaco-lg);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: var(--sombra-sm);
+}
+
+.header-esquerda {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-md);
+}
+
+.header-titulo {
+    font-size: var(--tamanho-lg);
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.header-subtitulo {
+    font-size: var(--tamanho-sm);
+    color: var(--cor-texto-claro);
+    margin-top: 1px;
+}
+
+.header-direita {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-md);
+}
+
+/* Área de conteúdo */
+.main-content {
+    flex: 1;
+    padding: var(--espaco-lg);
+}
+
+/* ── MENU TOGGLE (mobile) ─────────────────────── */
+.btn-menu-toggle {
+    display: none;
+    font-size: 20px;
+    color: var(--cor-texto);
+    padding: var(--espaco-sm);
+}
+
+/* Overlay mobile */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 99;
+}

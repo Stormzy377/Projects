@@ -1,0 +1,67 @@
+        .abas {
+            display: flex;
+            gap: 4px;
+            background: var(--cor-fundo);
+            border-radius: var(--raio-lg);
+            padding: 4px;
+            margin-bottom: var(--espaco-lg);
+            flex-wrap: wrap;
+        }
+
+        .aba-btn {
+            padding: 8px 18px;
+            border-radius: var(--raio-md);
+            font-size: var(--tamanho-sm);
+            font-weight: 500;
+            border: none;
+            background: transparent;
+            color: var(--cor-texto-claro);
+            cursor: pointer;
+            transition: var(--transicao);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .aba-btn:hover { color: var(--cor-texto); background: white; }
+        .aba-btn.ativa {
+            background: white;
+            color: var(--cor-primaria);
+            font-weight: 600;
+            box-shadow: var(--sombra-sm);
+        }
+
+        .aba-conteudo { display: none; }
+        .aba-conteudo.ativo { display: block; }
+
+        .graficos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--espaco-md);
+            margin-bottom: var(--espaco-md);
+        }
+
+        .grafico-wrapper { position: relative; height: 280px; }
+
+        .taxa-barra {
+            height: 8px;
+            background: var(--cor-borda);
+            border-radius: var(--raio-full);
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .taxa-preenchimento {
+            height: 100%;
+            background: var(--cor-primaria);
+            border-radius: var(--raio-full);
+            transition: width 0.5s ease;
+        }
+
+        .taxa-alta   { background: var(--cor-sucesso); }
+        .taxa-media  { background: var(--cor-aviso); }
+        .taxa-baixa  { background: var(--cor-perigo); }
+
+        @media (max-width: 900px) {
+            .graficos-grid { grid-template-columns: 1fr; }
+        }

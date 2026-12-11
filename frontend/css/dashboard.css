@@ -1,0 +1,58 @@
+        /* Gráficos */
+        .graficos-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--espaco-md);
+            margin-bottom: var(--espaco-md);
+        }
+
+        .grafico-wrapper {
+            position: relative;
+            height: 280px;
+        }
+
+        /* Tabela recentes */
+        .viagens-recentes {
+            margin-top: var(--espaco-md);
+        }
+
+        /* Indicador de status na sidebar */
+        .nav-badge {
+            margin-left: auto;
+            background: var(--cor-primaria);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: var(--raio-full);
+        }
+
+        /* Linha divisória do período */
+        .periodo-selector {
+            display: flex;
+            gap: var(--espaco-xs);
+        }
+
+        .periodo-btn {
+            padding: 4px 12px;
+            border-radius: var(--raio-full);
+            font-size: var(--tamanho-xs);
+            font-weight: 500;
+            border: 1px solid var(--cor-borda);
+            background: white;
+            color: var(--cor-texto-claro);
+            cursor: pointer;
+            transition: var(--transicao);
+        }
+
+        .periodo-btn.ativo {
+            background: var(--cor-primaria);
+            color: white;
+            border-color: var(--cor-primaria);
+        }
+
+        @media (max-width: 900px) {
+            .graficos-grid {
+                grid-template-columns: 1fr;
+            }
+        }

@@ -1,0 +1,209 @@
+        /* ── Abas ────────────────────────────── */
+        .abas {
+            display: flex;
+            gap: 4px;
+            background: var(--cor-fundo);
+            border-radius: var(--raio-lg);
+            padding: 4px;
+            margin-bottom: var(--espaco-lg);
+            width: fit-content;
+        }
+
+        .aba-btn {
+            padding: 8px 20px;
+            border-radius: var(--raio-md);
+            font-size: var(--tamanho-sm);
+            font-weight: 500;
+            border: none;
+            background: transparent;
+            color: var(--cor-texto-claro);
+            cursor: pointer;
+            transition: var(--transicao);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .aba-btn:hover {
+            color: var(--cor-texto);
+            background: white;
+        }
+
+        .aba-btn.ativa {
+            background: white;
+            color: var(--cor-primaria);
+            font-weight: 600;
+            box-shadow: var(--sombra-sm);
+        }
+
+        .aba-conteudo { display: none; }
+        .aba-conteudo.ativo { display: block; }
+
+        /* ── Mapa de lugares ─────────────────── */
+        .mapa-container {
+            background: var(--cor-fundo);
+            border-radius: var(--raio-lg);
+            padding: var(--espaco-lg);
+        }
+
+        .mapa-legenda {
+            display: flex;
+            gap: var(--espaco-md);
+            margin-bottom: var(--espaco-md);
+            flex-wrap: wrap;
+        }
+
+        .legenda-item {
+            display: flex;
+            align-items: center;
+            gap: var(--espaco-xs);
+            font-size: var(--tamanho-sm);
+            color: var(--cor-texto-claro);
+        }
+
+        .legenda-cor {
+            width: 20px;
+            height: 20px;
+            border-radius: var(--raio-sm);
+            border: 2px solid transparent;
+        }
+
+        .legenda-cor.disponivel  { background:#DCFCE7; border-color:#16A34A; }
+        .legenda-cor.ocupado     { background:#FEE2E2; border-color:#DC2626; }
+        .legenda-cor.selecionado { background:#DBEAFE; border-color:#2563EB; }
+
+        .onibus-frente {
+            background: var(--cor-sidebar);
+            color: white;
+            text-align: center;
+            padding: var(--espaco-sm);
+            border-radius: var(--raio-md) var(--raio-md) 0 0;
+            font-size: var(--tamanho-sm);
+            font-weight: 600;
+            margin-bottom: var(--espaco-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--espaco-sm);
+        }
+
+        .lugares-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--espaco-sm);
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .lugar-btn {
+            aspect-ratio: 1;
+            border-radius: var(--raio-md);
+            border: 2px solid;
+            font-size: var(--tamanho-sm);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transicao);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .lugar-btn i { font-size: 16px; }
+
+        .lugar-btn.disponivel {
+            background: #DCFCE7;
+            border-color: #16A34A;
+            color: #16A34A;
+        }
+        .lugar-btn.disponivel:hover {
+            background: #16A34A;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(22,163,74,0.3);
+        }
+        .lugar-btn.ocupado {
+            background: #FEE2E2;
+            border-color: #DC2626;
+            color: #DC2626;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .lugar-btn.selecionado {
+            background: #2563EB;
+            border-color: #1D4ED8;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+        }
+
+        /* ── Painel lateral ──────────────────── */
+        .painel-reserva {
+            background: white;
+            border: 1px solid var(--cor-borda);
+            border-radius: var(--raio-lg);
+            padding: var(--espaco-lg);
+            position: sticky;
+            top: 80px;
+        }
+
+        .painel-titulo {
+            font-size: var(--tamanho-md);
+            font-weight: 600;
+            margin-bottom: var(--espaco-md);
+            padding-bottom: var(--espaco-sm);
+            border-bottom: 1px solid var(--cor-borda);
+            display: flex;
+            align-items: center;
+            gap: var(--espaco-sm);
+        }
+
+        .tag-lugar {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #DBEAFE;
+            color: #2563EB;
+            border-radius: var(--raio-full);
+            padding: 4px 12px;
+            font-size: var(--tamanho-sm);
+            font-weight: 600;
+            margin: 3px;
+        }
+
+        .tag-lugar button {
+            background: none;
+            border: none;
+            color: #2563EB;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .resumo-linha {
+            display: flex;
+            justify-content: space-between;
+            font-size: var(--tamanho-sm);
+            padding: 6px 0;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        .resumo-linha:last-child { border-bottom: none; }
+
+        .resumo-linha.total {
+            font-weight: 700;
+            font-size: var(--tamanho-md);
+            color: var(--cor-primaria);
+        }
+
+        .layout-reserva {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: var(--espaco-lg);
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .layout-reserva { grid-template-columns: 1fr; }
+            .lugares-grid   { max-width: 100%; }
+        }

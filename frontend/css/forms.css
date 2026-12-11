@@ -1,0 +1,92 @@
+/* ==============================================
+   FORMULÁRIOS
+   ============================================== */
+
+.form-grupo {
+    margin-bottom: var(--espaco-md);
+}
+
+.form-grupo label {
+    display: block;
+    font-size: var(--tamanho-sm);
+    font-weight: 500;
+    color: var(--cor-texto);
+    margin-bottom: var(--espaco-xs);
+}
+
+.form-grupo label .obrigatorio {
+    color: var(--cor-perigo);
+    margin-left: 2px;
+}
+
+.form-controle {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-md);
+    font-size: var(--tamanho-base);
+    color: var(--cor-texto);
+    background-color: white;
+    transition: var(--transicao);
+    outline: none;
+}
+
+.form-controle:focus {
+    border-color: var(--cor-borda-foco);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+
+.form-controle:disabled {
+    background-color: var(--cor-fundo);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.form-controle.erro {
+    border-color: var(--cor-perigo);
+    box-shadow: 0 0 0 3px rgba(220,38,38,0.1);
+}
+
+.form-controle.sucesso {
+    border-color: var(--cor-sucesso);
+}
+
+.mensagem-erro {
+    font-size: var(--tamanho-xs);
+    color: var(--cor-perigo);
+    margin-top: var(--espaco-xs);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espaco-md);
+}
+
+.form-grid.tres-colunas {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.form-grid .coluna-cheia {
+    grid-column: 1 / -1;
+}
+
+.form-acoes {
+    display: flex;
+    gap: var(--espaco-sm);
+    justify-content: flex-end;
+    margin-top: var(--espaco-lg);
+    padding-top: var(--espaco-md);
+    border-top: 1px solid var(--cor-borda);
+}
+
+select.form-controle {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%2364748B' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+}

@@ -1,0 +1,80 @@
+/* ==============================================
+   VARIÁVEIS GLOBAIS — base de todo o design
+   ============================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Cores principais */
+    --cor-primaria:       #2563EB;
+    --cor-primaria-hover: #1D4ED8;
+    --cor-primaria-dark:  #1E40AF;
+    --cor-secundaria:     #64748B;
+
+    /* Cores de estado */
+    --cor-sucesso:        #16A34A;
+    --cor-sucesso-bg:     #DCFCE7;
+    --cor-perigo:         #DC2626;
+    --cor-perigo-bg:      #FEE2E2;
+    --cor-aviso:          #D97706;
+    --cor-aviso-bg:       #FEF3C7;
+    --cor-info:           #0891B2;
+    --cor-info-bg:        #CFFAFE;
+
+    /* Cores de layout */
+    --cor-sidebar:        #1E293B;
+    --cor-sidebar-hover:  #334155;
+    --cor-sidebar-ativo:  #2563EB;
+    --cor-header:         #FFFFFF;
+    --cor-fundo:          #F1F5F9;
+    --cor-fundo-card:     #FFFFFF;
+
+    /* Cores de texto */
+    --cor-texto:          #1E293B;
+    --cor-texto-claro:    #64748B;
+    --cor-texto-sidebar:  #CBD5E1;
+    --cor-texto-branco:   #FFFFFF;
+
+    /* Bordas */
+    --cor-borda:          #E2E8F0;
+    --cor-borda-foco:     #2563EB;
+
+    /* Tipografia */
+    --fonte-base:         'Inter', sans-serif;
+    --tamanho-xs:         11px;
+    --tamanho-sm:         12px;
+    --tamanho-base:       14px;
+    --tamanho-md:         15px;
+    --tamanho-lg:         18px;
+    --tamanho-xl:         22px;
+    --tamanho-2xl:        28px;
+
+    /* Espaçamentos */
+    --espaco-xs:          4px;
+    --espaco-sm:          8px;
+    --espaco-md:          16px;
+    --espaco-lg:          24px;
+    --espaco-xl:          32px;
+    --espaco-2xl:         48px;
+
+    /* Layout */
+    --largura-sidebar:    260px;
+    --altura-header:      60px;
+
+    /* Bordas arredondadas */
+    --raio-sm:            4px;
+    --raio-md:            8px;
+    --raio-lg:            12px;
+    --raio-xl:            16px;
+    --raio-full:          9999px;
+
+    /* Sombras */
+    --sombra-sm:          0 1px 3px rgba(0,0,0,0.08);
+    --sombra-md:          0 4px 12px rgba(0,0,0,0.10);
+    --sombra-lg:          0 8px 24px rgba(0,0,0,0.12);
+    --sombra-xl:          0 20px 40px rgba(0,0,0,0.15);
+
+    /* Transições */
+    --transicao:          all 0.2s ease;
+    --transicao-lenta:    all 0.3s ease;
+}
